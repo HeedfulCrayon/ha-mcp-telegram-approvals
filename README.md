@@ -1,5 +1,7 @@
 # HA-MCP Telegram Approvals
 
+![Integration icon](custom_components/ha_mcp_telegram_approvals/brand/icon.png)
+
 Review pending HA-MCP tool requests from a dedicated, private Telegram bot. Approve once or deny from the original message. The integration starts in test mode and targets Home Assistant Core 2026.12.0 or newer.
 
 **Keep your HA-MCP Tool Security Policies enabled.** This integration responds to requests that HA-MCP already holds. Adding a tool name here only filters notifications. It cannot require approval for a tool or an equivalent action through another tool.
