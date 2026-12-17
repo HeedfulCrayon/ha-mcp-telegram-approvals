@@ -1,0 +1,12 @@
+{
+  "domain": "ha_mcp_telegram_approvals",
+  "name": "HA-MCP Telegram Approvals",
+  "codeowners": ["@HeedfulCrayon"],
+  "config_flow": true,
+  "documentation": "https://github.com/HeedfulCrayon/ha-mcp-telegram-approvals",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/HeedfulCrayon/ha-mcp-telegram-approvals/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "2.0.0"
+}

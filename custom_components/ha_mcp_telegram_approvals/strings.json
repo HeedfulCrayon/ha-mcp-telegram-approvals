@@ -1,0 +1,20 @@
+{
+ "title":"HA-MCP Telegram Approvals",
+ "config":{
+  "step":{
+   "user":{
+    "title":"Connect your approval bot",
+    "description":"Start the dedicated bot in a private chat first. Enter the key name from secrets.yaml. Never paste credentials here. Setup starts in test mode.",
+    "data":{"owner_id":"Your numeric Telegram user ID","tools":"HA-MCP tool names, one per line","token_key":"Bot token secret name"},
+    "data_description":{"tools":"Only requests already held by HA-MCP can appear here. Keep your security policies enabled."}
+   },
+   "reconfigure":{
+    "title":"Telegram approvals",
+    "description":"Live mode reads ha_mcp_approval_pin from secrets.yaml and sends it on the Home Assistant event bus. Anyone able to observe response events could read the PIN. Leave live mode off unless you trust all listeners and automation authors.",
+    "data":{"owner_id":"Your numeric Telegram user ID","tools":"HA-MCP tool names, one per line","token_key":"Bot token secret name","live":"Send live decisions to HA-MCP"}
+   }
+  },
+  "error":{"invalid_owner":"Enter a positive numeric Telegram user ID.","invalid_tools":"Enter one or more ha_ tool names separated by commas or new lines.","invalid_key":"Enter a secret name, not the token.","missing_secret":"Check the bot token secret in secrets.yaml and, in live mode, the quoted ha_mcp_approval_pin secret."},
+  "abort":{"single_instance_allowed":"This integration is already configured.","reconfigure_successful":"Telegram approval settings updated."}
+ }
+}
