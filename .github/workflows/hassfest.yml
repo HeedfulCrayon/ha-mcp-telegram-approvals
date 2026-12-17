@@ -14,13 +14,14 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Initialize SHA-256 repository
+      - name: Check out repository
+        env:
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
         run: |
           git init --object-format=sha256 .
-          git remote add origin "${{ github.server_url }}/${{ github.repository }}"
-      - name: Check out repository
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
+          git remote add origin "$REPOSITORY_URL"
+          git fetch --depth=1 origin "$COMMIT_SHA"
+          git checkout --detach FETCH_HEAD
       - name: Validate integration with hassfest
         uses: home-assistant/actions/hassfest@master
